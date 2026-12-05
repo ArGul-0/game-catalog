@@ -3,7 +3,7 @@ _Курсовая работа "Проектирование и разработ
 
 HTML + CSS + JavaScript + Firebase.
 
-Проект на **Versel** - https://game-catalog-eight.vercel.app/
+Проект на **Vercel** - https://game-catalog-eight.vercel.app/
 
 ## Запуск
 1. Firebase Console -> создать проект -> Authentication -> Sign-in method -> включить Email/Password.
