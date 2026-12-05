@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог игр</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="index.html" id="logo">Каталог игр</a>
+  <nav>
+    <button class="link" data-view="catalog">Каталог</button>
+    <button class="link hidden" data-view="cabinet" id="navCabinet">Личный кабинет</button>
+    <a class="link hidden" href="admin.html" id="navAdmin">Админ-панель</a>
+    <button class="btn" id="authBtn">Войти</button>
+  </nav>
+</header>
+
+<main>
+  <section id="catalog">
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Поиск по названию">
+      <select id="genreFilter"><option value="">Все жанры</option></select>
+      <select id="sort">
+        <option value="new">Сначала новые</option>
+        <option value="rating">По рейтингу</option>
+        <option value="title">По названию</option>
+      </select>
+      <button class="btn hidden" id="addBtn">Добавить игру</button>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty hidden">Ничего не найдено. Измените запрос или добавьте игру.</p>
+  </section>
+
+  <section id="cabinet" class="hidden">
+    <h2>Личный кабинет</h2>
+    <form id="profileForm" class="inline-form">
+      <label>Имя в каталоге <input id="displayName" maxlength="30" required></label>
+      <button class="btn">Сохранить имя</button>
+    </form>
+    <p id="userEmail" class="muted"></p>
+    <h3>Мои игры</h3>
+    <ul id="myGames" class="list"></ul>
+    <h3>Мои оценки</h3>
+    <ul id="myRatings" class="list"></ul>
+  </section>
+</main>
+
+<footer class="site-footer">Каталог игр · HTML, CSS, JavaScript, Firebase</footer>
+
+<dialog id="authDialog">
+  <form id="authForm">
+    <h2 id="authTitle">Вход</h2>
+    <label>Email <input type="email" id="email" required autocomplete="email"></label>
+    <label>Пароль <input type="password" id="password" minlength="6" required autocomplete="current-password"></label>
+    <p id="authError" class="error"></p>
+    <div class="actions">
+      <button class="btn" id="authSubmit">Войти</button>
+      <button type="button" class="link" id="authSwitch">Создать аккаунт</button>
+      <button type="button" class="link" data-close>Отмена</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="gameDialog">
+  <form id="gameForm">
+    <h2 id="gameTitleHead">Новая игра</h2>
+    <label>Название <input id="gTitle" maxlength="80" required></label>
+    <label>Жанр <select id="gGenre" required></select></label>
+    <label>Год выпуска <input type="number" id="gYear" min="1970" max="2100"></label>
+    <label>Описание <textarea id="gDesc" rows="4" maxlength="600"></textarea></label>
+    <label>Обложка <input type="file" id="gCover" accept="image/*"></label>
+    <img id="coverPreview" class="preview hidden" alt="Предпросмотр обложки">
+    <p id="gameError" class="error"></p>
+    <div class="actions">
+      <button class="btn">Сохранить</button>
+      <button type="button" class="link" data-close>Отмена</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="infoDialog">
+  <div id="infoBody"></div>
+  <div class="actions"><button type="button" class="link" data-close>Закрыть</button></div>
+</dialog>
+
+<script type="module" src="js/script.js"></script>
+</body>
+</html>
